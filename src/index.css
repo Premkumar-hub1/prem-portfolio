@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+
+:root,
+html.dark {
+  color-scheme: dark;
+  --bg-primary: #050709;
+  --bg-secondary: #0B1013;
+  --bg-card: #11191D;
+  --bg-glass: rgba(17, 25, 29, 0.72);
+  --bg-nav: rgba(5, 7, 9, 0.78);
+  --text-main: #F5F7F5;
+  --text-secondary: #929A9A;
+  --accent-neon: #39F27A;
+  --accent-lime: #B8F000;
+  --accent-contrast: #050709;
+  --border-subtle: rgba(57, 242, 122, 0.16);
+  --border-card: rgba(245, 247, 245, 0.08);
+  --grid-line: rgba(57, 242, 122, 0.075);
+  --contrib-empty: rgba(245, 247, 245, 0.08);
+  --shadow-card: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+}
+
+html.light {
+  color-scheme: light;
+  --bg-primary: #F3F7F4;
+  --bg-secondary: #E7EEE9;
+  --bg-card: #FFFFFF;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-nav: rgba(243, 247, 244, 0.85);
+  --text-main: #0B120E;
+  --text-secondary: #4B5953;
+  --accent-neon: #0F9D4B;
+  --accent-lime: #5B8900;
+  --accent-contrast: #FFFFFF;
+  --border-subtle: rgba(15, 157, 75, 0.24);
+  --border-card: rgba(11, 18, 14, 0.1);
+  --grid-line: rgba(15, 157, 75, 0.085);
+  --contrib-empty: rgba(11, 18, 14, 0.1);
+  --shadow-card: 0 20px 45px -18px rgba(11, 18, 14, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* Futuristic grid background */
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Glassmorphism surfaces */
+.glass-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-card-accent {
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+/* Hexagonal shape */
+.hex-clip {
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+}
+
+/* Subtle grid drift animation */
+@keyframes gridShift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 56px 56px;
+  }
+}
+
+.animate-grid-slow {
+  animation: gridShift 26s linear infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-grid-slow {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(57, 242, 122, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(57, 242, 122, 0.5);
+}
